@@ -3,7 +3,6 @@
   "type": "reference",
   "status": "active",
   "created": "2026-04-08T16:09:14+02:00",
-  "updated": "2026-04-08T16:16:01+02:00",
   "edges": [
     {
       "to": "qinolabs-repo:dialogue-quality",
