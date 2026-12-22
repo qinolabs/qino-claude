@@ -8,6 +8,28 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### qino 3.5.21
+
+The bundled qino-os server is rebuilt from qinolabs-repo main `38ec7e307`, which includes qino-os iterations 82 and 83 (qinolabs/qinolabs-repo#1935, #1939).
+
+#### Changed
+
+- **A node's `updated` comes from git, not node.json** (iter 83). It is when the node's content last landed: the newest committer date among the commits on the checked-out branch's first-parent line that changed its `story.md`, `content/**` or `annotations/*.md`, skipping commits listed in the repo's `.git-blame-ignore-revs`, else its `created`. A stored `updated` is ignored. The field keeps its name in every response (`read_node`, `read_graph`, the fingerprint, search hits).
+- **The landing page sees composed recency** (iter 82). `subtreeUpdated`, which the UI reads first, carries the git date and the uncommitted-edit lift, compared as instants.
+- **Writers no longer stamp.** `add_edge`, `create_node`, `write_annotation` and `resolve_annotation` leave `updated` alone.
+
+#### Added
+
+- **Recency check** in `read_activity`'s health section (`recencyCheck`): recent commits that changed existing content in 12+ nodes and are not marked mechanical or authored. Raised for discussion, never a gate.
+
+#### Removed
+
+- **`touch_node`** (MCP tool and HTTP route). Committing content is what moves a node's recency, in every workspace.
+
+#### Note
+
+In client mode the bundle delegates to a running `:4020`; that server must run post-#1939 code for the derived recency and the missing `touch_node` to match.
+
 ### qino 3.5.20
 
 #### Fixed
