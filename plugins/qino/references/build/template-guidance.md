@@ -2,7 +2,7 @@
 
 How to use the iteration template to capture learnings through colocation — learnings live where the work happens, no separate systems to maintain.
 
-*This is the prose companion to `templates/iteration-template.md` and `disciplines.md`. It covers the iteration shapes and the `## The story` discipline; the authoritative filing rules (where an iteration files, `## The story` as load-bearing, `touch_node` stamping, spine-vs-pointer) live always-in-context in the workspace-root `CLAUDE.md`.*
+*This is the prose companion to `templates/iteration-template.md` and `disciplines.md`. It covers the iteration shapes and the `## The story` discipline; the authoritative filing rules (where an iteration files, `## The story` as load-bearing, recency from git, spine-vs-pointer) live always-in-context in the workspace-root `CLAUDE.md`.*
 
 ## Three iteration shapes
 
