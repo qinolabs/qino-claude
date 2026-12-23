@@ -8,6 +8,16 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### qino 3.5.22
+
+The bundled qino-os server is rebuilt from qinolabs-repo main `3bc7e2838`, which includes qino-os iteration 84 (qinolabs/qinolabs-repo#1961).
+
+#### Changed
+
+- **Tidying no longer moves a node's `updated`.** Closing, shelving or re-opening an existing annotation doesn't count, nor does a note written in the same edit. A node that is `composted` now keeps the date from before it was composted, whatever is written with the composting or after it; setting another status lifts that. New annotations, annotation body edits without a status change, and `story.md` / `content/` changes on live nodes still count.
+- **The recency check leaves the same edits out**, so a gardening sweep is raised only for content it rewrote.
+- The search index rebuilds once on first use (schema 6).
+
 ### qino 3.5.21
 
 The bundled qino-os server is rebuilt from qinolabs-repo main `38ec7e307`, which includes qino-os iterations 82 and 83 (qinolabs/qinolabs-repo#1935, #1939).
