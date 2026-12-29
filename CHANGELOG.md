@@ -8,6 +8,20 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### qino 3.5.23
+
+The bundled qino-os server is rebuilt from qinolabs-repo main `b0e2bb08b`, which includes qino-os iteration 85 (qinolabs/qinolabs-repo#2087) and three earlier changes.
+
+#### Changed
+
+- **The server runs on the v2 MCP SDK** (iter 85) and answers clients of both protocol generations: 2026-07-28 and the older ones that open with `initialize`. The tools, their arguments and their results are the same. An unknown tool name is now a protocol error instead of an error result, and messages about invalid arguments are worded differently.
+- **`read_slots` reads a squash-merged branch as `landed`** instead of `diverged`, and names its worktree as removable instead of advising a rebase (qinolabs/qinolabs-repo#1992). A branch merged long ago can still read `diverged`.
+
+#### Fixed
+
+- **A stdio server exits when its client hangs up.** It could stay running before.
+- **Node dates are right in a workspace made of symlinked clones**, and a cached search model loads without the network (qinolabs/qinolabs-repo#1982).
+
 ### qino 3.5.22
 
 The bundled qino-os server is rebuilt from qinolabs-repo main `3bc7e2838`, which includes qino-os iteration 84 (qinolabs/qinolabs-repo#1961).
